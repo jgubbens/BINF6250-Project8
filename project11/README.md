@@ -412,10 +412,10 @@ FUNCTION compute_posterior(self, forward_table, backward_table):
     return posterior
 
 FUNCTION reestimate_emissions(self, posteriors, sequences, pseudocount=1):
-    ...
+    (Developed by Claude for testing purposes)
 
 FUNCTION reestimate_transitions(self, forward_tables, backwards_tables, sequences, pseudocount=1):
-    ...
+    (Developed by Claude for testing purposes)
 ```
 # Outputs
 ## MSA Initialization Output driver code
@@ -479,7 +479,7 @@ Converged after 71 iterations
 # Struggles
 - **Deletion states:** When we were working the the HTML, we all were initially confused on how the deletion state emmitted nothing. We spent time talking through this particular part and how we would being implementing this.
 - **Inheritance changes:** There were many changes that had to be done to accommodate inheritance of HMM.py. We chose to do inheritance of the class in the notebook rather than editing the HMM.py directly, so we could document the changes made in a more clear way while keeping the original intact. The profileHMM breaks three assumption the parent class carried: 1) State names are single characters (had to change since we had two characters like M1 or I3), 2) Every state emits a residue (we have silent states like the deletions), 3) Every state can transition to every other state. What we reused from the parent was the constructor through `super().__init__()`, the `init_probs` setter, and the `forward` formats. We had to make lots of overrides though, such as `hidden_states` setter that keeps the states separated properly in a list, and setting `self._emission` and `self._transition` directly since the parent reject any table where a state doesn't emit across the full alphabet, which silent states and End don't satisfy. We also had to override more with forward, viterbi, and Baum-Welch. If we were to do the inheritance method again we probably wouldn't pursue it since it was so much undoing of the parent that we could have just disregarded the parent and wrote a new class from scratch. 
-- **Implementations:** Due to time constraints, we were not able to complete all the implementation blocks. This would be a next step for us to explore.
+- **Implementations:** Due to time constraints, we were not able to complete all the implementation blocks. This would be a next step for us to explore. For example, our `reestimate_emissions` and `reestimate_transitions` functions we did not have time to implement. We used CLaude to develop these two functions for us so that we could use them to test the rest of the code we wrote.
 
 # Personal Reflections
 ## Yulia
@@ -493,3 +493,4 @@ This project was very challeneging in the beginning for all of us, but we had so
 
 # Generative AI Appendix
 Claude was used to revise pseudocode. 
+Claude was used to develop our `reestimate_transitions` and `reestimate_emissions` functions to test our code. We did not have time to develop these functions ourselves. 
