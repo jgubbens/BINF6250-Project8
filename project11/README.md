@@ -485,8 +485,8 @@ Converged after 71 iterations
 ## Yulia
 This project was definitely a challenge for us to wrap our heads around. It was difficult trying to organize all the steps, organize the notebook, and initialize the MSA more so than implementing the forward, viterbi, and baum-welch which we had done before. After taking several meetings to understand initializing the MSA, columns, states, etc we were able to adapt from the pseudocode much better. Next steps would be to do more of the implementations, and spend more time training the model better for use in more accurate scoring with unaligned sequences.  
 
-## Other member
-Other members' reflections on the project
+## Maggie
+This project was very challeneging in the beginning for all of us, but we had some really helpful synchronous meetings where we talked through the algoirithm and we each asked questions, and ultimately I think we were really able to get a good understanding of the algorithm. This was really helpful for us when we began trying to implement the code later on. Unfortunately, I had a bit of a family emergency pop up towards the end of the project, so I was not able to contribute as heavily to the coding and implementation as would have been ideal, but both of my group members were very understanding which I am very appreciative of. Next steps for us would be double checking our implementation, and hopefully testing it further with out chromosome 22 dataset that we have been using.
 
 # Generative AI Appendix
 Claude was used to revise pseudocode. 
