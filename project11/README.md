@@ -485,8 +485,10 @@ Converged after 71 iterations
 ## Yulia
 This project was definitely a challenge for us to wrap our heads around. It was difficult trying to organize all the steps, organize the notebook, and initialize the MSA more so than implementing the forward, viterbi, and baum-welch which we had done before. After taking several meetings to understand initializing the MSA, columns, states, etc we were able to adapt from the pseudocode much better. Next steps would be to do more of the implementations, and spend more time training the model better for use in more accurate scoring with unaligned sequences.  
 
-## Other member
-Other members' reflections on the project
+## Justin
+I thought this was the hardest/biggest project of the course. I found it difficult to understand conceptually, but I was able to wrap my head around it after going over it in group meetings. It also took a lot more time coding than previous projects, as Viterbi, Forward, Backward, and Baum Welch all had to be rewritten to match the Profile HMM, which took a lot of time. Between the larger scope of this project and the 
+
+## Maggie
 
 # Generative AI Appendix
 Claude was used to revise pseudocode. 
