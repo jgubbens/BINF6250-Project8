@@ -417,17 +417,73 @@ FUNCTION reestimate_emissions(self, posteriors, sequences, pseudocount=1):
 FUNCTION reestimate_transitions(self, forward_tables, backwards_tables, sequences, pseudocount=1):
     ...
 ```
+# Outputs
+## MSA Initialization Output driver code
+```
+training_alignment1 = read_aligned_fasta("/Users/juliannemurthy/Downloads/phmm_train_motif1.fasta")
+print(training_alignment1)   
+
+# Build the model and estimate alignment params
+profile_model = ProfileHMM()
+profile_model.initialize_from_msa(training_alignment1)
+print(profile_model.emit_probs["M1"])
+
+print(" ")
+# Try for second example dataset as well
+training_alignment2 = read_aligned_fasta("data/phmm_train_motif2.fasta")
+print(training_alignment2) 
+profile_model.initialize_from_msa(training_alignment2)
+print(profile_model.emit_probs["M1"])
+```
+## Output
+```
+['VG--H', 'V---N', 'VE--D', 'IAADN']
+{'A': 0.041666666666666664, 'C': 0.041666666666666664, 'D': 0.041666666666666664, 'E': 0.041666666666666664, 'F': 0.041666666666666664, 'G': 0.041666666666666664, 'H': 0.041666666666666664, 'I': 0.08333333333333333, 'K': 0.041666666666666664, 'L': 0.041666666666666664, 'M': 0.041666666666666664, 'N': 0.041666666666666664, 'P': 0.041666666666666664, 'Q': 0.041666666666666664, 'R': 0.041666666666666664, 'S': 0.041666666666666664, 'T': 0.041666666666666664, 'V': 0.16666666666666666, 'W': 0.041666666666666664, 'Y': 0.041666666666666664}
+ 
+['MALW-K', 'MALWAK', 'M--WAK', 'MAL-AA', 'MALWEK']
+{'A': 0.04, 'C': 0.04, 'D': 0.04, 'E': 0.04, 'F': 0.04, 'G': 0.04, 'H': 0.04, 'I': 0.04, 'K': 0.04, 'L': 0.04, 'M': 0.24, 'N': 0.04, 'P': 0.04, 'Q': 0.04, 'R': 0.04, 'S': 0.04, 'T': 0.04, 'V': 0.04, 'W': 0.04, 'Y': 0.04}
+
+```
+
+## Output driver code
+```
+test_sequences = read_aligned_fasta("data/phmm_test_sequences.fasta")
+
+# Score and align each test sequence
+for sequence in test_sequences:
+    probability, _ = profile_model.forward(sequence)
+    print(sequence, probability, profile_model.viterbi(sequence))
+
+# Train with Baum-Welch on the training sequences, removing gaps
+training_sequences = [aligned_sequence.replace("-", "") for aligned_sequence in training_alignment1]
+profile_model.baum_welch(training_sequences)
+```
+
+## Output
+```
+VGQDH 2.3473370353748925e-07 ['M1', 'M2', 'I2', 'I2', 'M3']
+VGEDH 4.2726652481992004e-07 ['M1', 'M2', 'I2', 'I2', 'M3']
+IALDN 2.0896913966457718e-07 ['M1', 'M2', 'I2', 'I2', 'M3']
+MKTRP 6.149104142535111e-09 ['M1', 'M2', 'I2', 'I2', 'M3']
+AAAAA 2.238400021646686e-07 ['M1', 'M2', 'I2', 'I2', 'M3']
+WQERT 1.1200043400638401e-08 ['M1', 'M2', 'I2', 'I2', 'M3']
+Converged after 71 iterations
+
+```
 
 
 # Successes
-- **Biological relevance:** After working through the HTML and discussing, we were able to parse out what the output of the program represents, and real-life use cases. In the beginning, we got a little caught up in understanding each step and after our first run through of the worked example we all had to take a tep back and determine what we needed to output, and the goal of the project. Being able to talk through it all together on a call was really helpful for the broad understanding we needed to start this project. 
+- **Biological relevance:** After working through the HTML and discussing, we were able to parse out what the output of the program represents, and real-life use cases. In the beginning, we got a little caught up in understanding each step and after our first run through of the worked example we all had to take a tep back and determine what we needed to output, and the goal of the project. Being able to talk through it all together on a call was really helpful for the broad understanding we needed to start this project.
+- **Outputs** After writing the class code, we were able to have successful runs of the two training aligned sequences with initializing MSA, Viterbi, Forward, and the unaligned sequences with Baum-Welch. In the first output, the emission estimates are as expected. For example, in M1 of motif 1, V = 0.167, I = 0.083, everything else = 0.042. This makes sense since column 1 is V, V, V, I. The second output is based off the motif 1 model. We scored and aligned each test sequence, outputting the forward probability and the viterbi path. It was also ran on Baum-Welch, where it converged after 71 iterations. 
 
 # Struggles
-- **Deletion states:** When we were working the the HTML, we all were initially confused on how the deletion state emmitted nothing. We spent time talking through this particular part and how we would being implementing this. 
+- **Deletion states:** When we were working the the HTML, we all were initially confused on how the deletion state emmitted nothing. We spent time talking through this particular part and how we would being implementing this.
+- **Inheritance changes:** There were many changes that had to be done to accommodate inheritance of HMM.py. We chose to do inheritance of the class in the notebook rather than editing the HMM.py directly, so we could document the changes made in a more clear way while keeping the original intact. The profileHMM breaks three assumption the parent class carried: 1) State names are single characters (had to change since we had two characters like M1 or I3), 2) Every state emits a residue (we have silent states like the deletions), 3) Every state can transition to every other state. What we reused from the parent was the constructor through `super().__init__()`, the `init_probs` setter, and the `forward` formats. We had to make lots of overrides though, such as `hidden_states` setter that keeps the states separated properly in a list, and setting `self._emission` and `self._transition` directly since the parent reject any table where a state doesn't emit across the full alphabet, which silent states and End don't satisfy. We also had to override more with forward, viterbi, and Baum-Welch. If we were to do the inheritance method again we probably wouldn't pursue it since it was so much undoing of the parent that we could have just disregarded the parent and wrote a new class from scratch. 
+- **Implementations:** Due to time constraints, we were not able to complete all the implementation blocks. This would be a next step for us to explore.
 
 # Personal Reflections
-## Group Leader
-Group leader's reflection on the project
+## Yulia
+This project was definitely a challenge for us to wrap our heads around. It was difficult trying to organize all the steps, organize the notebook, and initialize the MSA more so than implementing the forward, viterbi, and baum-welch which we had done before. After taking several meetings to understand initializing the MSA, columns, states, etc we were able to adapt from the pseudocode much better. Next steps would be to do more of the implementations, and spend more time training the model better for use in more accurate scoring with unaligned sequences.  
 
 ## Other member
 Other members' reflections on the project
