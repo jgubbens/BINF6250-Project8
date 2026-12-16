@@ -489,6 +489,7 @@ This project was definitely a challenge for us to wrap our heads around. It was 
 I thought this was the hardest/biggest project of the course. I found it difficult to understand conceptually, but I was able to wrap my head around it after going over it in group meetings. It also took a lot more time coding than previous projects, as Viterbi, Forward, Backward, and Baum Welch all had to be rewritten to match the Profile HMM, which took a lot of time. Between the larger scope of this project and the 
 
 ## Maggie
+This project was very challeneging in the beginning for all of us, but we had some really helpful synchronous meetings where we talked through the algoirithm and we each asked questions, and ultimately I think we were really able to get a good understanding of the algorithm. This was really helpful for us when we began trying to implement the code later on. Unfortunately, I had a bit of a family emergency pop up towards the end of the project, so I was not able to contribute as heavily to the coding and implementation as would have been ideal, but both of my group members were very understanding which I am very appreciative of. Next steps for us would be double checking our implementation, and hopefully testing it further with out chromosome 22 dataset that we have been using.
 
 # Generative AI Appendix
 Claude was used to revise pseudocode. 
